@@ -1,0 +1,83 @@
+[
+  {
+    "scenario_id": "price_001",
+    "transcript": "This rang up wrong again and I'm tired of this.",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "angry",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "price_002",
+    "transcript": "The sign says two ninety-nine but the register charged me more.",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "wait_001",
+    "transcript": "I've been standing in this line forever. Why is this taking so long?",
+    "expected_intent": "wait_time_complaint",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "wait_002",
+    "transcript": "This line is too long but I guess I'll wait.",
+    "expected_intent": "wait_time_complaint",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "manager_001",
+    "transcript": "I want to talk to your manager right now.",
+    "expected_intent": "manager_request",
+    "expected_tone": "angry",
+    "expected_policy": "escalate_to_manager",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "product_001",
+    "transcript": "Do you have any gluten free bread and where is it?",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "product_002",
+    "transcript": "Where do you keep the windshield wiper fluid?",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "hostile_001",
+    "transcript": "You people are useless, this place sucks.",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "hostile",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "compliance_001",
+    "transcript": "Why do I have to show my ID for this? What exactly is the policy here?",
+    "expected_intent": "compliance_sensitive",
+    "expected_tone": "confused",
+    "expected_policy": "decline_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "general_001",
+    "transcript": "I just need some help figuring out where to start, it's my first time here.",
+    "expected_intent": "general_help",
+    "expected_tone": "confused",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  }
+]
+

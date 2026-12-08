@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "karen_whisperer"
+version = "0.1.0"
+description = "Karen Whisperer: a retail assistant for Reachy Mini with signal tracking, Slack escalation and evals"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Upgrade these two together, then run the tests: tests/test_upstream_hooks.py guards the hook points.
+    "reachy-mini>=1.16,<1.17",
+    "reachy_mini_conversation_app @ git+https://github.com/pollen-robotics/reachy_mini_conversation_app@v1.3.1",
+    "httpx>=0.28.1",
+    "tenacity>=8.2.0",
+    "python-dotenv",
+    "platformdirs",
+]
+keywords = ["reachy-mini-app"]
+
+[project.optional-dependencies]
+evals = ["langsmith>=0.5"]
+dev = ["pytest", "langsmith>=0.5"]
+
+[project.scripts]
+karen-whisperer = "karen_whisperer.main:main"
+
+[project.entry-points."reachy_mini_apps"]
+karen_whisperer = "karen_whisperer.main:KarenWhisperer"
+
+[tool.setuptools]
+package-dir = { "" = "." }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["karen_whisperer*"]
+
+[tool.setuptools.package-data]
+karen_whisperer = ["**/*"] # Also include all non-.py files
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Secrets and local notes
+.env
+agents.local.md
+
+# Runtime data: signals, escalations, interaction logs, instance settings
+data/
+
+# Eval output (the baseline in evals/baseline_results.json is tracked)
+evals/results*.json
