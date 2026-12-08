@@ -21,18 +21,25 @@ what is next. If `agents.local.md` exists, read it first: it holds this machine'
 - **Nothing on the realtime loop may block.** Tracing work happens on the worker thread in `tracing.py`.
 - **Keep the platform structure**: the `reachy_mini_apps` entry point, `class KarenWhisperer(ReachyMiniApp)`
   in `karen_whisperer/main.py`, the README front matter tags, and root `index.html` / `style.css`.
-  Check with `reachy-mini-app-assistant check .`.
+  Check with `reachy-mini-app-assistant check .` (set `PYTHONUTF8=1` first on Windows).
 - **Never commit `.env` or anything under `data/`.**
 
 ## Before handing work back
 
 ```powershell
+.venv\Scripts\python.exe -m ruff check .
+.venv\Scripts\python.exe -m ruff format --check .
+.venv\Scripts\python.exe -m mypy
 .venv\Scripts\python.exe -m pytest -q
 .venv\Scripts\python.exe scripts\verify_tools.py
 ```
 
 `tests/test_migration_baseline.py` pins the policy stack to its pre-migration behaviour. When you change
-the classifiers on purpose, regenerate `evals/baseline_results.json` with `evals/run_local.py` and say so.
+the classifiers on purpose, regenerate `evals/baseline_results.json` with `evals/run_local.py --write-baseline`
+and say so, with the old and new numbers.
+
+Live evals (`evals/run_*.py`, see the README) must only run tools inside
+`harness.isolated_tool_environment()`: a throwaway data directory with `SLACK_WEBHOOK_URL` unset.
 
 ## Working with the user
 

@@ -14,8 +14,8 @@ from karen_whisperer.environment import DEFAULT_PROFILE, configure
 
 configure()
 
-from reachy_mini_conversation_app.config import config  # noqa: E402
 from reachy_mini_conversation_app.tools import core_tools  # noqa: E402
+from reachy_mini_conversation_app.config import config  # noqa: E402
 from reachy_mini_conversation_app.profile_store import read_profile  # noqa: E402
 
 

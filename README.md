@@ -18,7 +18,7 @@ interaction signals, escalates patterns to Slack, and logs every conversation tu
 
 It is a thin app on top of the [Reachy Mini conversation app](https://github.com/pollen-robotics/reachy_mini_conversation_app).
 Nothing from upstream is copied here: the SDK and the conversation app are pinned dependencies, and this
-repo adds a profile, six tools, a policy pipeline and evals.
+repo adds a profile, six tools, a policy pipeline and evals of what the robot's model actually does.
 
 ## What is in here
 
@@ -27,12 +27,16 @@ repo adds a profile, six tools, a policy pipeline and evals.
 | `karen_whisperer/main.py` | The app the dashboard starts. Sets up the environment, then runs the conversation app. |
 | `karen_whisperer/profiles/retail_assistant/profile.md` | The prompt and the list of tools offered to the model. |
 | `karen_whisperer/tools/` | Six retail tools, one file per tool, file name = tool name. |
-| `karen_whisperer/policy/` | Intent and tone classifiers, policy engine, response generator, interaction records. |
+| `karen_whisperer/retail_api.py` | The one place that calls the retail backend. Failures come back as `{"error": ...}`. |
+| `karen_whisperer/signals.py` | Storage for recorded signals and locally saved escalations (atomic writes). |
+| `karen_whisperer/policy/` | Intent and tone classifiers, policy engine, banned phrases, interaction records. Analytics only: it does not steer the conversation. |
 | `karen_whisperer/tracing.py` | Groups transcripts and tool calls into turns; logs each locally and to LangSmith. |
+| `karen_whisperer/langsmith_client.py` | The one place that finds the LangSmith key and builds a client. |
 | `karen_whisperer/upstream_hooks.py` | The only file that depends on conversation app internals. |
-| `evals/` | Scenarios, the local and LangSmith eval runners, and the pre-migration baseline. |
-| `scripts/` | Manual checks: tool registration, LangSmith credentials, Slack webhook. |
-| `tests/` | Smoke tests, including a guard on the two upstream hook points. |
+| `karen_whisperer/evaluation/` | Eval code: dataset loaders, the realtime text harness, scorers, the Claude judge, reports. |
+| `evals/` | Datasets, thresholds, the eval runner scripts, and the pinned classifier baseline. |
+| `scripts/` | Manual checks: tool registration, LangSmith credentials, Slack webhook, a typed-text voice session. |
+| `tests/` | Unit tests with fakes for every network boundary, including guards on the upstream hook points. |
 | `docs/PRD.md` | The enhancement PRD the policy and eval work follows. |
 
 ## Setup
@@ -45,6 +49,9 @@ uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 copy .env.example .env    # then fill in SLACK_WEBHOOK_URL and, optionally, the LangSmith keys
 .venv\Scripts\python.exe -m pytest -q
 ```
+
+The `dev` extra includes everything the evals need (`langsmith`, `anthropic`). To run only the evals from
+a plain install, use `-e ".[evals]"`.
 
 Voice uses the hosted Hugging Face realtime backend, which needs no API key. Log in once with
 `hf auth login`, or set `HF_TOKEN` in `.env`.
@@ -87,17 +94,55 @@ Traces carry the session id, profile, prompt version and the tools on offer, so 
 
 ## Evals
 
-```powershell
-.venv\Scripts\python.exe evals\run_local.py          # rule-based policy stack, 10 scenarios
-.venv\Scripts\python.exe evals\run_langsmith.py      # same, as a LangSmith experiment
-.venv\Scripts\python.exe evals\review_feedback.py    # human feedback on live turns
-```
+Two kinds. **Deterministic** evals run in `pytest` and need nothing running. **Live** evals drive the real
+hosted voice backend with typed text, using the same prompt, tools and session settings the robot sends,
+and record which tools the model calls and what it says. No robot is needed.
 
-Current results match the old repo exactly (`evals/baseline_results.json`): intent 90%, tone 40%,
-policy 90%, escalation precision 100%, recall 80%. These only measure the rule-based classifiers, not
-what the robot says or which tools it picks. See `plan.md` for the known gaps.
+| Command | What it measures | Needs |
+|---|---|---|
+| `evals\run_local.py` | The rule-based classifiers and policy engine on 52 labelled lines (dev and holdout split). | nothing |
+| `evals\run_retrieval.py` | The retail backend's product search: hit@1, hit@3, MRR on 38 golden queries. | retail backend on 8080 |
+| `evals\run_tool_selection.py` | One customer line: the right tool, with sensible arguments (32 cases). | `hf auth login` |
+| `evals\run_agentic.py` | Multi-step tool use: record, check aggregates, escalate, and restraint (13 cases). | `hf auth login` |
+| `evals\run_groundedness.py` | The spoken answer states only what the tools returned (16 cases). | `hf auth login`; Anthropic credentials for the judge (optional) |
+| `evals\run_all.py` | The four live suites in order. | all of the above |
+| `evals\run_langsmith.py` | The classifier scenarios as a LangSmith experiment. | `LANGSMITH_API_KEY` |
+| `evals\review_feedback.py` | Human feedback on live turns. | `LANGSMITH_API_KEY` |
+
+Run each with `.venv\Scripts\python.exe`. Useful flags on the live runners: `--only <case id>`,
+`--repeat N`, `--no-judge`, `--fresh-session`.
+
+**Exit codes.** 0: every threshold in `evals/thresholds.json` is met. 1: a threshold was missed. 2: the eval
+could not run (no backend, no session, harness errors). A threshold of `null` is report-only.
+
+**Reading a report.** Each run writes `evals/results/<suite>-<timestamp>.json` and `<suite>-latest.json`
+(git-ignored). A report records the date, the prompt hash and the backend, then, per case, every tool call
+with its arguments and result, the reply transcript, latency, and every score. A score is pass, fail, or
+not evaluable (`null`, left out of pass rates). Scores named `advisory_...` are behaviour the prompt does
+not ask for; they are reported and never fail a case. Harness errors are counted apart from model failures.
+
+**Things to know.**
+
+- The model behind the voice backend is chosen on the server and cannot be pinned, and it is not
+  deterministic. Compare pass rates only between runs with the same prompt hash, and use `--repeat`.
+- The voice backend is a shared service that rate-limits new sessions hard: one or two sessions, then a
+  cooldown of about 14 minutes. So each suite uses **one session and wipes it after every case** (every
+  conversation item is deleted and the backend confirms it), which keeps cases from influencing each
+  other. A session whose wipe is not confirmed is replaced. If the backend asks for a cooldown the runner
+  sits it out (`--max-wait`). `scripts\check_conversation_reset.py` proves the wipe works; run it after an
+  upstream or backend change. `--fresh-session` opens a new session per case instead, which takes hours.
+- Latency is measured from typed text, so it excludes speech-to-text and under-states what a customer hears.
+- A live eval never writes to `data/` and never posts to Slack: the signal tools run in a throwaway
+  directory with `SLACK_WEBHOOK_URL` removed, and robot tools (movement, camera) are never executed.
+- The groundedness judge is Claude (`KAREN_JUDGE_MODEL`, default `claude-opus-5-5`). Without the
+  `anthropic` package or credentials it is skipped, reported as skipped, and never counted as a pass.
+- `scripts\check_realtime_session.py` is the quickest check that the voice backend answers typed text.
+
+`tests/test_migration_baseline.py` pins the classifier results in `evals/baseline_results.json`. After a
+deliberate classifier or scenario change, regenerate it with `evals\run_local.py --write-baseline` and
+report the old and new numbers. Current numbers and known gaps are in `plan.md`.
 
 ## Upgrading upstream
 
 Change the two pins at the top of `dependencies` in `pyproject.toml`, reinstall, and run the tests.
-`tests/test_upstream_hooks.py` fails if the conversation app renamed either function this app wraps.
+`tests/test_upstream_hooks.py` fails if the conversation app renamed or reshaped a function this app wraps or borrows.

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from dataclasses import field, asdict, dataclass
 
 from karen_whisperer.paths import data_dir
+from karen_whisperer.policy.banned_phrases import MAX_SENTENCES, count_sentences
 
 
 def log_path() -> Path:
@@ -63,8 +64,7 @@ def auto_scores(record: InteractionRecord) -> list[dict[str, Any]]:
     intent_conf = float(record.meta.get("intent_confidence") or 0.0)
     tone_conf = float(record.meta.get("tone_confidence") or 0.0)
 
-    text = record.response_text
-    sentence_count = max(1, text.count(".") + text.count("!") + text.count("?"))  # PRD: at most 2 sentences
+    sentence_count = count_sentences(record.response_text)
 
     return [
         {
@@ -80,7 +80,7 @@ def auto_scores(record: InteractionRecord) -> list[dict[str, Any]]:
         },
         {
             "key": "response_length_ok",
-            "score": 1.0 if sentence_count <= 2 else 0.0,
+            "score": 1.0 if sentence_count <= MAX_SENTENCES else 0.0,
             "comment": f"{sentence_count} sentence(s) detected",
         },
         {

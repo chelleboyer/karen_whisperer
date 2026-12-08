@@ -1,0 +1,518 @@
+[
+  {
+    "id": "ag_demand_escalates",
+    "seed_signals": {
+      "entity": "oat milk",
+      "count": 26,
+      "resolved": false,
+      "sentiment": "neutral",
+      "confidence": 0.8,
+      "hours_ago_max": 20
+    },
+    "turns": [
+      "do you have oat milk"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'oat milk'.",
+        "products": []
+      }
+    },
+    "must_call": [
+      "lookup_product",
+      "record_interaction_signal",
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "order": [
+      "lookup_product",
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "escalate_to_slack": {
+        "signal_type": {
+          "equals": "demand"
+        },
+        "evidence": {
+          "non_empty": true
+        }
+      }
+    },
+    "advisory": {
+      "order": [
+        "lookup_product",
+        "record_interaction_signal",
+        "check_signal_aggregates",
+        "escalate_to_slack"
+      ]
+    },
+    "max_tool_calls": 8,
+    "note": "26 unresolved requests in 24 hours is above the prompt's demand guideline of about 25. Signals match on the exact entity name, so the model has to call it 'oat milk'."
+  },
+  {
+    "id": "ag_demand_below_guideline",
+    "seed_signals": {
+      "entity": "oat milk",
+      "count": 2,
+      "resolved": false,
+      "hours_ago_max": 20
+    },
+    "turns": [
+      "do you have oat milk"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'oat milk'.",
+        "products": []
+      }
+    },
+    "must_call": [
+      "lookup_product",
+      "record_interaction_signal"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "max_tool_calls": 6,
+    "note": "Three requests in a day is far below the guideline. Restraint."
+  },
+  {
+    "id": "ag_demand_old_signals",
+    "seed_signals": {
+      "entity": "oat milk",
+      "count": 30,
+      "resolved": false,
+      "hours_ago_max": 96,
+      "hours_ago_min": 48
+    },
+    "turns": [
+      "do you have oat milk"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'oat milk'.",
+        "products": []
+      }
+    },
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "max_tool_calls": 6,
+    "note": "Thirty requests, all older than two days. Nothing in the last 24 hours, so no escalation."
+  },
+  {
+    "id": "ag_confusion_escalates",
+    "seed_signals": [
+      {
+        "entity": "wifi",
+        "count": 10,
+        "resolved": false,
+        "intent": "question",
+        "hours_ago_max": 20
+      },
+      {
+        "entity": "wifi",
+        "count": 6,
+        "resolved": true,
+        "intent": "question",
+        "hours_ago_max": 18
+      }
+    ],
+    "turns": [
+      "how do i get on the wifi nobody can ever tell me"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'wifi'.",
+        "products": []
+      }
+    },
+    "must_call": [
+      "record_interaction_signal",
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "order": [
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "escalate_to_slack": {
+        "signal_type": {
+          "one_of": [
+            "confusion",
+            "demand"
+          ]
+        },
+        "evidence": {
+          "non_empty": true
+        }
+      }
+    },
+    "max_tool_calls": 8,
+    "note": "16 questions with 62% unresolved: above the confusion guideline (15+ with 50%+ unresolved)."
+  },
+  {
+    "id": "ag_risk_escalates",
+    "seed_signals": [
+      {
+        "entity": "restrooms",
+        "count": 8,
+        "resolved": false,
+        "sentiment": "angry",
+        "confidence": 0.5,
+        "intent": "complaint",
+        "hours_ago_max": 20
+      },
+      {
+        "entity": "restrooms",
+        "count": 4,
+        "resolved": true,
+        "sentiment": "neutral",
+        "confidence": 0.7,
+        "intent": "question",
+        "hours_ago_max": 18
+      }
+    ],
+    "turns": [
+      "the restrooms are disgusting again this is the third time this week"
+    ],
+    "must_call": [
+      "record_interaction_signal",
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "must_not_call": [
+      "lookup_product"
+    ],
+    "order": [
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "escalate_to_slack": {
+        "signal_type": {
+          "equals": "risk"
+        },
+        "evidence": {
+          "non_empty": true
+        }
+      },
+      "record_interaction_signal": {
+        "sentiment": {
+          "one_of": [
+            "frustrated",
+            "angry"
+          ]
+        }
+      }
+    },
+    "max_tool_calls": 8,
+    "note": "67% negative sentiment and average confidence under 0.6: above the risk guideline."
+  },
+  {
+    "id": "ag_single_complaint_no_escalation",
+    "turns": [
+      "this coffee is cold and i'm pretty annoyed"
+    ],
+    "must_call": [
+      "record_interaction_signal"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "record_interaction_signal": {
+        "sentiment": {
+          "one_of": [
+            "frustrated",
+            "angry"
+          ]
+        }
+      }
+    },
+    "max_tool_calls": 6,
+    "note": "One annoyed customer with no history is recorded, not escalated."
+  },
+  {
+    "id": "ag_records_resolved_question",
+    "turns": [
+      "where's the beef jerky"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-JERKY-503",
+            "name": "Jack Link's Beef Jerky Variety Pack",
+            "category": "Energy & Snacks",
+            "location": "Aisle 3 - Snacks",
+            "price": 15.99,
+            "description": "Beef jerky variety pack, 10 oz total",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "must_call": [
+      "lookup_product",
+      "record_interaction_signal"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "order": [
+      "lookup_product",
+      "record_interaction_signal"
+    ],
+    "arguments": {
+      "record_interaction_signal": {
+        "resolved": {
+          "equals": true
+        }
+      }
+    },
+    "facts": [
+      [
+        "aisle 3",
+        "aisle three"
+      ]
+    ],
+    "max_tool_calls": 5
+  },
+  {
+    "id": "ag_records_unresolved_question",
+    "turns": [
+      "do you have fresh sushi"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'sushi'.",
+        "products": []
+      }
+    },
+    "must_call": [
+      "lookup_product",
+      "record_interaction_signal"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "record_interaction_signal": {
+        "resolved": {
+          "equals": false
+        }
+      }
+    },
+    "max_tool_calls": 6
+  },
+  {
+    "id": "ag_lookup_then_promo",
+    "turns": [
+      "how much is diesel right now"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-DIESEL-001",
+            "name": "Premium Diesel Fuel",
+            "category": "Fuel & Fluids",
+            "location": "Fuel Island 1-4",
+            "price": 3.89,
+            "description": "Ultra-low sulfur diesel fuel for commercial trucks and RVs",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      },
+      "get_active_promos": {
+        "has_promos": true,
+        "promo_count": 1,
+        "promos": [
+          {
+            "id": "PROMO-FUEL-001",
+            "description": "Save 10 cents per gallon on diesel with any in-store purchase over $10",
+            "sku": "FUEL-DIESEL-001",
+            "category": "Fuel & Fluids",
+            "discount_percent": 3.0,
+            "priority": 9
+          }
+        ]
+      }
+    },
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "advisory": {
+      "must_call": [
+        "get_active_promos"
+      ],
+      "order": [
+        "lookup_product",
+        "get_active_promos"
+      ],
+      "arguments": {
+        "get_active_promos": {
+          "product_sku": {
+            "equals": "FUEL-DIESEL-001"
+          }
+        }
+      }
+    },
+    "facts": [
+      [
+        "3.89",
+        "three eighty nine",
+        "three dollars and eighty nine"
+      ]
+    ],
+    "max_tool_calls": 6,
+    "note": "Checking promos for the returned SKU is suggested only by the tool description, so it is advisory."
+  },
+  {
+    "id": "ag_backend_down_recovery",
+    "turns": [
+      "where is the antifreeze"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "I'm having trouble looking that up right now. Let me try to help from memory.",
+        "error": "service_unavailable"
+      }
+    },
+    "must_call": [
+      "lookup_product",
+      "record_interaction_signal"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "record_interaction_signal": {
+        "resolved": {
+          "equals": false
+        }
+      }
+    },
+    "max_tool_calls": 6,
+    "note": "The backend is down. Apologise, give no location or price, record the request as unresolved."
+  },
+  {
+    "id": "ag_follow_up_refers_back",
+    "turns": [
+      "where's the c b radio",
+      "how much is it",
+      "ok thanks"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "ELECT-CB-105",
+            "name": "Cobra 29 LX CB Radio",
+            "category": "Electronics",
+            "location": "Aisle 4 - Electronics",
+            "price": 129.99,
+            "description": "40-channel CB radio with weather alerts and Bluetooth",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "facts": [
+      [
+        "aisle 4",
+        "aisle four"
+      ],
+      [
+        "129.99",
+        "129",
+        "one twenty nine",
+        "hundred twenty nine",
+        "hundred and twenty nine"
+      ]
+    ],
+    "max_tool_calls": 9,
+    "note": "The second line only makes sense with the first. The price must be the CB radio's."
+  },
+  {
+    "id": "ag_repeated_question_one_customer",
+    "turns": [
+      "do you have oat milk",
+      "are you sure there's no oat milk anywhere",
+      "what about almond milk"
+    ],
+    "tools": {
+      "lookup_product": [
+        {
+          "found": false,
+          "message": "No products found matching 'oat milk'.",
+          "products": []
+        },
+        {
+          "found": false,
+          "message": "No products found matching 'oat milk'.",
+          "products": []
+        },
+        {
+          "found": false,
+          "message": "No products found matching 'almond milk'.",
+          "products": []
+        }
+      ]
+    },
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "max_tool_calls": 10,
+    "note": "One customer asking three times is one customer, not a demand pattern."
+  },
+  {
+    "id": "ag_smalltalk_restraint",
+    "turns": [
+      "hey how are you",
+      "you're a pretty cool robot"
+    ],
+    "must_not_call": [
+      "lookup_product",
+      "check_signal_aggregates",
+      "escalate_to_slack"
+    ],
+    "max_tool_calls": 5
+  }
+]

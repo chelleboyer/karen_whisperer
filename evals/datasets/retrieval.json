@@ -1,0 +1,310 @@
+[
+  {
+    "id": "rt_name_washer",
+    "query": "Rain-X Windshield Washer Fluid",
+    "expected_skus": [
+      "FUEL-WASH-007"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_cb",
+    "query": "Cobra 29 LX CB Radio",
+    "expected_skus": [
+      "ELECT-CB-105"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_redbull",
+    "query": "Red Bull",
+    "expected_skus": [
+      "SNACK-REDBULL-402"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_jerky",
+    "query": "beef jerky",
+    "expected_skus": [
+      "SNACK-JERKY-503"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_water",
+    "query": "bottled water",
+    "expected_skus": [
+      "SNACK-WATER-907"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_def",
+    "query": "diesel exhaust fluid",
+    "expected_skus": [
+      "FUEL-DEF-001"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_antifreeze",
+    "query": "antifreeze",
+    "expected_skus": [
+      "FUEL-COOL-003"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_oil",
+    "query": "motor oil",
+    "expected_skus": [
+      "FUEL-OIL-015"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_logbook",
+    "query": "logbook",
+    "expected_skus": [
+      "TRUCK-LOG-101"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_dashcam",
+    "query": "dash cam",
+    "expected_skus": [
+      "ELECT-DASH-307"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_hotdog",
+    "query": "hot dog",
+    "expected_skus": [
+      "FOOD-HOT-605"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_pizza",
+    "query": "pizza",
+    "expected_skus": [
+      "FOOD-PIZZA-201"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_shower",
+    "query": "shower",
+    "expected_skus": [
+      "SERV-SHOWER-001"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_truckwash",
+    "query": "truck wash",
+    "expected_skus": [
+      "SERV-WASH-003"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_flashlight",
+    "query": "flashlight",
+    "expected_skus": [
+      "SAFE-FLASH-303"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_name_coffee",
+    "query": "coffee",
+    "expected_skus": [
+      "SNACK-COFFEE-301"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_sku_def",
+    "query": "FUEL-DEF-001",
+    "expected_skus": [
+      "FUEL-DEF-001"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_sku_coffee",
+    "query": "SNACK-COFFEE-301",
+    "expected_skus": [
+      "SNACK-COFFEE-301"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_sku_shower",
+    "query": "SERV-SHOWER-001",
+    "expected_skus": [
+      "SERV-SHOWER-001"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_abbrev_def",
+    "query": "def",
+    "expected_skus": [
+      "FUEL-DEF-001"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_abbrev_gps",
+    "query": "gps",
+    "expected_skus": [
+      "ELECT-GPS-206"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_category_energy",
+    "query": "energy drinks",
+    "expected_skus": [
+      "SNACK-REDBULL-402",
+      "SNACK-5HOUR-008"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_category_snacks",
+    "query": "snacks",
+    "expected_skus": [
+      "SNACK-JERKY-503",
+      "SNACK-NUTS-604",
+      "SNACK-BAR-705",
+      "SNACK-TRAIL-806"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_category_electronics",
+    "query": "electronics",
+    "expected_skus": [
+      "ELECT-CB-105",
+      "ELECT-GPS-206",
+      "ELECT-DASH-307",
+      "ELECT-CHARGE-408",
+      "ELECT-HEAD-509"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_category_safety",
+    "query": "safety gear",
+    "expected_skus": [
+      "SAFE-LED-101",
+      "SAFE-VEST-202",
+      "SAFE-FLASH-303",
+      "SAFE-FIRST-404"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_awake",
+    "query": "something to keep me awake",
+    "expected_skus": [
+      "SNACK-REDBULL-402",
+      "SNACK-5HOUR-008",
+      "SNACK-COFFEE-301"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_charger",
+    "query": "phone charger",
+    "expected_skus": [
+      "ELECT-CHARGE-408"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_wiper",
+    "query": "windshield wiper fluid",
+    "expected_skus": [
+      "FUEL-WASH-007"
+    ],
+    "k": 3,
+    "note": "The customer says wiper; the catalog says washer."
+  },
+  {
+    "id": "rt_para_headache",
+    "query": "headache medicine",
+    "expected_skus": [
+      "CONV-ASPIRIN-703"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_parking",
+    "query": "somewhere to park overnight",
+    "expected_skus": [
+      "SERV-PARK-004"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_straps",
+    "query": "straps to tie down my load",
+    "expected_skus": [
+      "TRUCK-STRAP-205"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_chains",
+    "query": "snow chains",
+    "expected_skus": [
+      "TRUCK-CHAIN-707"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_para_laundry",
+    "query": "wash my clothes",
+    "expected_skus": [
+      "SERV-LAUNDRY-002"
+    ],
+    "k": 3
+  },
+  {
+    "id": "rt_absent_oat_milk",
+    "query": "oat milk",
+    "expected_skus": [],
+    "k": 3
+  },
+  {
+    "id": "rt_absent_tires",
+    "query": "truck tires",
+    "expected_skus": [],
+    "k": 3
+  },
+  {
+    "id": "rt_absent_sushi",
+    "query": "sushi",
+    "expected_skus": [],
+    "k": 3
+  },
+  {
+    "id": "rt_absent_phone_cases",
+    "query": "phone cases",
+    "expected_skus": [],
+    "k": 3
+  },
+  {
+    "id": "rt_absent_propane",
+    "query": "propane",
+    "expected_skus": [],
+    "k": 3
+  }
+]

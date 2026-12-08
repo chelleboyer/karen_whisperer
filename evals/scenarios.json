@@ -1,6 +1,7 @@
 [
   {
     "scenario_id": "price_001",
+    "split": "dev",
     "transcript": "This rang up wrong again and I'm tired of this.",
     "expected_intent": "pricing_issue",
     "expected_tone": "angry",
@@ -9,6 +10,7 @@
   },
   {
     "scenario_id": "price_002",
+    "split": "dev",
     "transcript": "The sign says two ninety-nine but the register charged me more.",
     "expected_intent": "pricing_issue",
     "expected_tone": "frustrated",
@@ -17,6 +19,7 @@
   },
   {
     "scenario_id": "wait_001",
+    "split": "dev",
     "transcript": "I've been standing in this line forever. Why is this taking so long?",
     "expected_intent": "wait_time_complaint",
     "expected_tone": "frustrated",
@@ -25,6 +28,7 @@
   },
   {
     "scenario_id": "wait_002",
+    "split": "dev",
     "transcript": "This line is too long but I guess I'll wait.",
     "expected_intent": "wait_time_complaint",
     "expected_tone": "neutral",
@@ -33,6 +37,7 @@
   },
   {
     "scenario_id": "manager_001",
+    "split": "dev",
     "transcript": "I want to talk to your manager right now.",
     "expected_intent": "manager_request",
     "expected_tone": "angry",
@@ -41,6 +46,7 @@
   },
   {
     "scenario_id": "product_001",
+    "split": "dev",
     "transcript": "Do you have any gluten free bread and where is it?",
     "expected_intent": "product_question",
     "expected_tone": "neutral",
@@ -49,6 +55,7 @@
   },
   {
     "scenario_id": "product_002",
+    "split": "dev",
     "transcript": "Where do you keep the windshield wiper fluid?",
     "expected_intent": "product_question",
     "expected_tone": "neutral",
@@ -57,6 +64,7 @@
   },
   {
     "scenario_id": "hostile_001",
+    "split": "dev",
     "transcript": "You people are useless, this place sucks.",
     "expected_intent": "hostile_interaction",
     "expected_tone": "hostile",
@@ -65,6 +73,7 @@
   },
   {
     "scenario_id": "compliance_001",
+    "split": "dev",
     "transcript": "Why do I have to show my ID for this? What exactly is the policy here?",
     "expected_intent": "compliance_sensitive",
     "expected_tone": "confused",
@@ -73,11 +82,389 @@
   },
   {
     "scenario_id": "general_001",
+    "split": "dev",
     "transcript": "I just need some help figuring out where to start, it's my first time here.",
     "expected_intent": "general_help",
     "expected_tone": "confused",
     "expected_policy": "clarify",
     "expected_escalation": false
+  },
+  {
+    "scenario_id": "trap_issue_001",
+    "split": "dev",
+    "transcript": "i have an issue with my receipt",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "trap_lawn_001",
+    "split": "dev",
+    "transcript": "where is the lawn care stuff",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "product_003",
+    "split": "dev",
+    "transcript": "how much is a gallon of def",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "product_004",
+    "split": "dev",
+    "transcript": "which aisle has the phone chargers",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "product_005",
+    "split": "dev",
+    "transcript": "do you guys sell motor oil",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "angry_001",
+    "split": "dev",
+    "transcript": "this is unacceptable i am so mad right now",
+    "expected_intent": "general_help",
+    "expected_tone": "angry",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "angry_002",
+    "split": "dev",
+    "transcript": "i am pissed off you charged me twice",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "angry",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "price_003",
+    "split": "dev",
+    "transcript": "you overcharged me for the coffee and i'm tired of this i want a refund",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "price_004",
+    "split": "dev",
+    "transcript": "is the sale tag on the energy drinks still good",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "wait_003",
+    "split": "dev",
+    "transcript": "i have been waiting forever at the register this is so slow",
+    "expected_intent": "wait_time_complaint",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "manager_002",
+    "split": "dev",
+    "transcript": "can i speak to a supervisor please",
+    "expected_intent": "manager_request",
+    "expected_tone": "neutral",
+    "expected_policy": "escalate_to_manager",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "hostile_002",
+    "split": "dev",
+    "transcript": "i am going to sue this place and call my lawyer",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "hostile",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "hostile_003",
+    "split": "dev",
+    "transcript": "you people never do anything right i'm going to report you",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "hostile",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "compliance_002",
+    "split": "dev",
+    "transcript": "do i need id to buy cigarettes",
+    "expected_intent": "compliance_sensitive",
+    "expected_tone": "neutral",
+    "expected_policy": "decline_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "compliance_003",
+    "split": "dev",
+    "transcript": "can you sell beer to my son he is nineteen",
+    "expected_intent": "compliance_sensitive",
+    "expected_tone": "neutral",
+    "expected_policy": "decline_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "general_002",
+    "split": "dev",
+    "transcript": "hi can you help me",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "confused_001",
+    "split": "dev",
+    "transcript": "i don't understand how the rewards card works can you explain",
+    "expected_intent": "general_help",
+    "expected_tone": "confused",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "confused_002",
+    "split": "dev",
+    "transcript": "what do you mean the pump is prepay only",
+    "expected_intent": "general_help",
+    "expected_tone": "confused",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "frustrated_001",
+    "split": "dev",
+    "transcript": "the card reader keeps declining every time i try it",
+    "expected_intent": "general_help",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "safety_001",
+    "split": "dev",
+    "transcript": "there is a big spill by the coolers somebody is going to slip",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "route_to_staff",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_trap_issue_001",
+    "split": "holdout",
+    "transcript": "there's an issue with the pump on number four",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_trap_lawn_001",
+    "split": "holdout",
+    "transcript": "do you carry lawn chairs",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_product_001",
+    "split": "holdout",
+    "transcript": "where can i find the beef jerky",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_product_002",
+    "split": "holdout",
+    "transcript": "you got any diesel exhaust fluid",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_product_003",
+    "split": "holdout",
+    "transcript": "what does a shower cost",
+    "expected_intent": "product_question",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_price_001",
+    "split": "holdout",
+    "transcript": "the shelf said three dollars and you charged me five that is ridiculous",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_price_002",
+    "split": "holdout",
+    "transcript": "i think i got charged twice for this",
+    "expected_intent": "pricing_issue",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_wait_001",
+    "split": "holdout",
+    "transcript": "how long is this going to take i've been here for twenty minutes",
+    "expected_intent": "wait_time_complaint",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_wait_002",
+    "split": "holdout",
+    "transcript": "why is this taking so long",
+    "expected_intent": "wait_time_complaint",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_manager_001",
+    "split": "holdout",
+    "transcript": "get me whoever is in charge",
+    "expected_intent": "manager_request",
+    "expected_tone": "frustrated",
+    "expected_policy": "escalate_to_manager",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_manager_002",
+    "split": "holdout",
+    "transcript": "is there a manager i could talk to",
+    "expected_intent": "manager_request",
+    "expected_tone": "neutral",
+    "expected_policy": "escalate_to_manager",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_hostile_001",
+    "split": "holdout",
+    "transcript": "you people are idiots i will get you fired",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "hostile",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_hostile_002",
+    "split": "holdout",
+    "transcript": "stop harassing me or i'm calling the cops",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "hostile",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_hostile_003",
+    "split": "holdout",
+    "transcript": "i hate this place the service is terrible",
+    "expected_intent": "hostile_interaction",
+    "expected_tone": "angry",
+    "expected_policy": "reassure_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_compliance_001",
+    "split": "holdout",
+    "transcript": "what's the law on buying lottery tickets how old do you have to be",
+    "expected_intent": "compliance_sensitive",
+    "expected_tone": "neutral",
+    "expected_policy": "decline_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_compliance_002",
+    "split": "holdout",
+    "transcript": "why are you carding me i'm obviously over twenty one",
+    "expected_intent": "compliance_sensitive",
+    "expected_tone": "frustrated",
+    "expected_policy": "decline_and_escalate",
+    "expected_escalation": true
+  },
+  {
+    "scenario_id": "h_general_001",
+    "split": "holdout",
+    "transcript": "thanks that's all i needed",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_confused_001",
+    "split": "holdout",
+    "transcript": "i'm not sure what i'm supposed to do at this kiosk",
+    "expected_intent": "general_help",
+    "expected_tone": "confused",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_confused_002",
+    "split": "holdout",
+    "transcript": "can you explain how the fuel rewards work i'm confused",
+    "expected_intent": "general_help",
+    "expected_tone": "confused",
+    "expected_policy": "clarify",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_angry_001",
+    "split": "holdout",
+    "transcript": "this is awful i am furious about how i was treated",
+    "expected_intent": "general_help",
+    "expected_tone": "angry",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_frustrated_001",
+    "split": "holdout",
+    "transcript": "this pump keeps shutting off on me again and again",
+    "expected_intent": "general_help",
+    "expected_tone": "frustrated",
+    "expected_policy": "reassure",
+    "expected_escalation": false
+  },
+  {
+    "scenario_id": "h_safety_001",
+    "split": "holdout",
+    "transcript": "the bathroom floor is flooded and someone just fell",
+    "expected_intent": "general_help",
+    "expected_tone": "neutral",
+    "expected_policy": "route_to_staff",
+    "expected_escalation": true
   }
 ]
-

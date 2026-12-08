@@ -35,7 +35,11 @@ def test_a_user_utterance_starts_a_turn_that_collects_tools_and_replies() -> Non
         ]
     )
 
-    assert [turn.user_text for turn in turns] == ["", "Do you have oat milk?", "I want to talk to your manager right now."]
+    assert [turn.user_text for turn in turns] == [
+        "",
+        "Do you have oat milk?",
+        "I want to talk to your manager right now.",
+    ]
     assert [call.name for call in turns[1].tool_calls] == ["lookup_product"]
     assert turns[1].response_text == "Yes, aisle four."
     assert turns[2].tool_calls == []
@@ -67,7 +71,9 @@ def test_record_holds_policy_decision_banned_phrases_and_tool_calls() -> None:
     assert (record.intent, record.policy, record.escalated) == ("manager_request", "escalate_to_manager", True)
     assert record.latency_ms == 1500
     assert record.meta["banned_phrases_present"] == ["calm down"]
-    assert record.meta["tool_calls"] == [{"name": "dance", "arguments": {"move": "x"}, "error": "busy", "duration_ms": 500}]
+    assert record.meta["tool_calls"] == [
+        {"name": "dance", "arguments": {"move": "x"}, "error": "busy", "duration_ms": 500}
+    ]
     assert record.meta["tools_offered"] == ["dance"]
 
 
