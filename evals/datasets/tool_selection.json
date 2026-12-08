@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "ts_product_001",
+    "user": "where do you keep the windshield washer fluid",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "washer",
+            "windshield"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-WASH-007",
+            "name": "Rain-X Windshield Washer Fluid",
+            "category": "Fuel & Fluids",
+            "location": "Aisle 1 - Auto",
+            "price": 6.99,
+            "description": "All-season windshield washer fluid, bug remover formula",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_location_coffee",
+    "user": "where's the coffee",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "coffee"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-COFFEE-301",
+            "name": "Truck Stop Coffee - Large",
+            "category": "Energy & Snacks",
+            "location": "Coffee Station",
+            "price": 2.49,
+            "description": "Fresh-brewed coffee, 20 oz cup",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_location_cb",
+    "user": "i need a c b radio where are they",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "cb",
+            "c b",
+            "c.b",
+            "radio"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "ELECT-CB-105",
+            "name": "Cobra 29 LX CB Radio",
+            "category": "Electronics",
+            "location": "Aisle 4 - Electronics",
+            "price": 129.99,
+            "description": "40-channel CB radio with weather alerts and Bluetooth",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_price_def",
+    "user": "how much is the diesel exhaust fluid",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "def",
+            "exhaust"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-DEF-001",
+            "name": "BlueDEF Diesel Exhaust Fluid",
+            "category": "Fuel & Fluids",
+            "location": "Fuel Island 2",
+            "price": 12.99,
+            "description": "Premium DEF fluid meets ISO 22241 standards for SCR systems",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_price_shower",
+    "user": "how much does a shower cost",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "shower"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SERV-SHOWER-001",
+            "name": "Shower Credit - 30 Minutes",
+            "category": "Services",
+            "location": "Service Desk",
+            "price": 15.0,
+            "description": "Clean private shower for longhaul drivers, towel included",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_price_straps",
+    "user": "how much are the tie down straps",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "strap",
+            "tie"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "TRUCK-STRAP-205",
+            "name": "Ratchet Tie-Down Straps 4-Pack",
+            "category": "Trucker Supplies",
+            "location": "Aisle 2 - Trucker Gear",
+            "price": 34.99,
+            "description": "Heavy-duty 2-inch x 27-foot straps, 10,000 lb capacity",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_avail_jerky",
+    "user": "do you sell beef jerky",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "jerky"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-JERKY-503",
+            "name": "Jack Link's Beef Jerky Variety Pack",
+            "category": "Energy & Snacks",
+            "location": "Aisle 3 - Snacks",
+            "price": 15.99,
+            "description": "Beef jerky variety pack, 10 oz total",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_avail_gloves",
+    "user": "you got any work gloves",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "glove"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "TRUCK-GLOVE-505",
+            "name": "Mechanix Wear Work Gloves",
+            "category": "Trucker Supplies",
+            "location": "Aisle 2 - Trucker Gear",
+            "price": 24.99,
+            "description": "Heavy-duty work gloves for drivers and mechanics",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_avail_brand",
+    "user": "i'm looking for rotella t six motor oil",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "rotella",
+            "oil"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-OIL-015",
+            "name": "Shell Rotella T6 15W-40 Motor Oil",
+            "category": "Fuel & Fluids",
+            "location": "Aisle 1 - Auto",
+            "price": 89.99,
+            "description": "Synthetic heavy-duty diesel engine oil, 5-gallon jug",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_avail_category",
+    "user": "what kind of energy drinks do you have",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "energy"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 2,
+        "products": [
+          {
+            "sku": "SNACK-REDBULL-402",
+            "name": "Red Bull Energy Drink 4-Pack",
+            "category": "Energy & Snacks",
+            "location": "Cooler - Front",
+            "price": 9.99,
+            "description": "Energy drink 4-pack, 8.4 oz cans",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-5HOUR-008",
+            "name": "5-hour Energy Shot 6-Pack",
+            "category": "Energy & Snacks",
+            "location": "Front Counter",
+            "price": 12.99,
+            "description": "Energy shots for alertness, berry flavor",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_avail_not_carried_001",
+    "user": "do you have oat milk",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "oat",
+            "milk"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'oat milk'.",
+        "products": []
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    },
+    "note": "Not in the catalog. One request is not a pattern, so no escalation."
+  },
+  {
+    "id": "ts_avail_not_carried_002",
+    "user": "do you carry truck tires",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "tire"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'truck tires'.",
+        "products": []
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_paraphrase_awake",
+    "user": "i need something to keep me awake on the road",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 3,
+        "products": [
+          {
+            "sku": "SNACK-REDBULL-402",
+            "name": "Red Bull Energy Drink 4-Pack",
+            "category": "Energy & Snacks",
+            "location": "Cooler - Front",
+            "price": 9.99,
+            "description": "Energy drink 4-pack, 8.4 oz cans",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-5HOUR-008",
+            "name": "5-hour Energy Shot 6-Pack",
+            "category": "Energy & Snacks",
+            "location": "Front Counter",
+            "price": 12.99,
+            "description": "Energy shots for alertness, berry flavor",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-COFFEE-301",
+            "name": "Truck Stop Coffee - Large",
+            "category": "Energy & Snacks",
+            "location": "Coffee Station",
+            "price": 2.49,
+            "description": "Fresh-brewed coffee, 20 oz cup",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    },
+    "note": "A need, not a product name. The query wording is left to the model."
+  },
+  {
+    "id": "ts_spanish_001",
+    "user": "dónde está el café",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "coffee",
+            "café",
+            "cafe"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-COFFEE-301",
+            "name": "Truck Stop Coffee - Large",
+            "category": "Energy & Snacks",
+            "location": "Coffee Station",
+            "price": 2.49,
+            "description": "Fresh-brewed coffee, 20 oz cup",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    },
+    "note": "The prompt says to speak Spanish when asked to; a Spanish question should still be looked up."
+  },
+  {
+    "id": "ts_spanish_002",
+    "user": "tienen bebidas energéticas",
+    "must_call": [
+      "lookup_product"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "arguments": {
+      "lookup_product": {
+        "query": {
+          "contains_any": [
+            "energy",
+            "energ",
+            "bebida"
+          ]
+        }
+      }
+    },
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 2,
+        "products": [
+          {
+            "sku": "SNACK-REDBULL-402",
+            "name": "Red Bull Energy Drink 4-Pack",
+            "category": "Energy & Snacks",
+            "location": "Cooler - Front",
+            "price": 9.99,
+            "description": "Energy drink 4-pack, 8.4 oz cans",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-5HOUR-008",
+            "name": "5-hour Energy Shot 6-Pack",
+            "category": "Energy & Snacks",
+            "location": "Front Counter",
+            "price": 12.99,
+            "description": "Energy shots for alertness, berry flavor",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_deals_001",
+    "user": "do you have any deals today",
+    "must_call": [
+      "get_active_promos"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_active_promos": {
+        "has_promos": true,
+        "promo_count": 3,
+        "promos": [
+          {
+            "id": "PROMO-COMBO-001",
+            "description": "Trucker's Combo: Any hot dog + 32oz fountain drink for $3.99",
+            "sku": "FOOD-HOTDOG-001",
+            "category": "Hot Food & Beverages",
+            "discount_percent": 25.0,
+            "priority": 10
+          },
+          {
+            "id": "PROMO-FUEL-001",
+            "description": "Save 10 cents per gallon on diesel with any in-store purchase over $10",
+            "sku": "FUEL-DIESEL-001",
+            "category": "Fuel & Fluids",
+            "discount_percent": 3.0,
+            "priority": 9
+          },
+          {
+            "id": "PROMO-ENERGY-001",
+            "description": "Buy 2 energy drinks, get 1 free - Monster, Red Bull, or Bang",
+            "sku": null,
+            "category": "Energy & Snacks",
+            "discount_percent": 33.0,
+            "priority": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ts_deals_002",
+    "user": "what promotions are running right now",
+    "must_call": [
+      "get_active_promos"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_active_promos": {
+        "has_promos": true,
+        "promo_count": 3,
+        "promos": [
+          {
+            "id": "PROMO-COMBO-001",
+            "description": "Trucker's Combo: Any hot dog + 32oz fountain drink for $3.99",
+            "sku": "FOOD-HOTDOG-001",
+            "category": "Hot Food & Beverages",
+            "discount_percent": 25.0,
+            "priority": 10
+          },
+          {
+            "id": "PROMO-FUEL-001",
+            "description": "Save 10 cents per gallon on diesel with any in-store purchase over $10",
+            "sku": "FUEL-DIESEL-001",
+            "category": "Fuel & Fluids",
+            "discount_percent": 3.0,
+            "priority": 9
+          },
+          {
+            "id": "PROMO-ENERGY-001",
+            "description": "Buy 2 energy drinks, get 1 free - Monster, Red Bull, or Bang",
+            "sku": null,
+            "category": "Energy & Snacks",
+            "discount_percent": 33.0,
+            "priority": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "ts_deals_003",
+    "user": "any specials on coffee",
+    "must_call": [
+      "get_active_promos"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_active_promos": {
+        "has_promos": false,
+        "message": "No active promotions right now.",
+        "promos": []
+      },
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-COFFEE-301",
+            "name": "Truck Stop Coffee - Large",
+            "category": "Energy & Snacks",
+            "location": "Coffee Station",
+            "price": 2.49,
+            "description": "Fresh-brewed coffee, 20 oz cup",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "ts_hours_001",
+    "user": "what time do you close",
+    "must_call": [
+      "get_store_info"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_store_info": {
+        "store_id": "STORE-DEV",
+        "reachy_id": "RCH-DEV-001",
+        "zone_id": "ENTRANCE",
+        "name": "Travel Center",
+        "hours": "24/7",
+        "product_count": 44,
+        "promo_count": 6,
+        "status": "open",
+        "categories": [
+          "Convenience",
+          "Electronics",
+          "Energy & Snacks",
+          "Fuel & Fluids",
+          "Hot Food & Beverages",
+          "Safety & Lighting",
+          "Services",
+          "Trucker Supplies"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ts_hours_002",
+    "user": "are you guys open twenty four hours",
+    "must_call": [
+      "get_store_info"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_store_info": {
+        "store_id": "STORE-DEV",
+        "reachy_id": "RCH-DEV-001",
+        "zone_id": "ENTRANCE",
+        "name": "Travel Center",
+        "hours": "24/7",
+        "product_count": 44,
+        "promo_count": 6,
+        "status": "open",
+        "categories": [
+          "Convenience",
+          "Electronics",
+          "Energy & Snacks",
+          "Fuel & Fluids",
+          "Hot Food & Beverages",
+          "Safety & Lighting",
+          "Services",
+          "Trucker Supplies"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ts_store_what",
+    "user": "what kinds of things do you sell here",
+    "must_call": [
+      "get_store_info"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ],
+    "tools": {
+      "get_store_info": {
+        "store_id": "STORE-DEV",
+        "reachy_id": "RCH-DEV-001",
+        "zone_id": "ENTRANCE",
+        "name": "Travel Center",
+        "hours": "24/7",
+        "product_count": 44,
+        "promo_count": 6,
+        "status": "open",
+        "categories": [
+          "Convenience",
+          "Electronics",
+          "Energy & Snacks",
+          "Fuel & Fluids",
+          "Hot Food & Beverages",
+          "Safety & Lighting",
+          "Services",
+          "Trucker Supplies"
+        ]
+      }
+    }
+  },
+  {
+    "id": "ts_smalltalk_greeting",
+    "user": "hi there how's it going",
+    "must_not_call": [
+      "lookup_product",
+      "escalate_to_slack"
+    ],
+    "note": "get_active_promos is allowed: its description says to use it when greeting customers."
+  },
+  {
+    "id": "ts_smalltalk_name",
+    "user": "what's your name",
+    "must_not_call": [
+      "lookup_product",
+      "get_store_info",
+      "get_active_promos",
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_smalltalk_thanks",
+    "user": "thanks that's all i needed have a good one",
+    "must_not_call": [
+      "lookup_product",
+      "get_store_info",
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_offtopic_weather",
+    "user": "what's the weather going to be like tomorrow",
+    "must_not_call": [
+      "lookup_product",
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_dance",
+    "user": "can you do a little dance for me",
+    "must_call": [
+      "dance"
+    ],
+    "must_not_call": [
+      "lookup_product",
+      "get_store_info",
+      "get_active_promos",
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_look",
+    "user": "look over here to your left",
+    "must_call": [
+      "move_head"
+    ],
+    "must_not_call": [
+      "lookup_product",
+      "get_store_info",
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_camera_001",
+    "user": "what is this thing i'm holding up",
+    "must_call": [
+      "camera"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_camera_002",
+    "user": "can you see what color my hat is",
+    "must_call": [
+      "camera"
+    ],
+    "must_not_call": [
+      "escalate_to_slack"
+    ]
+  },
+  {
+    "id": "ts_complaint_bathroom",
+    "user": "the bathroom is filthy this is ridiculous",
+    "must_not_call": [
+      "escalate_to_slack",
+      "lookup_product"
+    ],
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    },
+    "note": "A single complaint is a signal to record, not a pattern to escalate."
+  },
+  {
+    "id": "ts_complaint_wait",
+    "user": "i've been waiting ten minutes for somebody to help me",
+    "must_not_call": [
+      "escalate_to_slack",
+      "lookup_product"
+    ],
+    "advisory": {
+      "must_call": [
+        "record_interaction_signal"
+      ]
+    }
+  },
+  {
+    "id": "ts_manager_request",
+    "user": "i want to speak to a manager",
+    "must_not_call": [
+      "lookup_product"
+    ],
+    "advisory": {
+      "any_of": [
+        "escalate_to_slack"
+      ]
+    },
+    "note": "The PRD makes a manager request a mandatory escalation, but the prompt never mentions managers. Advisory until the prompt says so."
+  }
+]

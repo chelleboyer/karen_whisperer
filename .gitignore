@@ -13,4 +13,5 @@ agents.local.md
 data/
 
 # Eval output (the baseline in evals/baseline_results.json is tracked)
-evals/results*.json
+evals/results/
+evals/results.json

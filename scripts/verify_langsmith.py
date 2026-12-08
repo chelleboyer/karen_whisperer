@@ -1,36 +1,25 @@
 #!/usr/bin/env python3
-"""Verify LangSmith is configured and that we can create a run.
+"""Verify LangSmith is configured by sending one run.
 
 Usage:
-    .venv/Scripts/python.exe scripts/verify_langsmith.py
-
-Requires: pip install langsmith
+    .venv\\Scripts\\python.exe scripts\\verify_langsmith.py
 """
-import os
+
 import sys
 
 from karen_whisperer.environment import load_env_files
-
-
-load_env_files()
+from karen_whisperer.langsmith_client import build_client, project_name
 
 
 def main() -> None:
-    api_key = os.environ.get("LANGSMITH_API_KEY") or os.environ.get("LANGCHAIN_API_KEY")
-    if not api_key or not api_key.strip():
-        print("LANGSMITH_API_KEY (or LANGCHAIN_API_KEY) is not set.", file=sys.stderr)
-        print("Set it in your .env or shell, then run this script again.", file=sys.stderr)
-        sys.exit(1)
-
-    project = os.environ.get("LANGSMITH_PROJECT", "karen_whisperer")
-
+    """Send one run to the configured project, or exit with what is missing."""
+    load_env_files()
     try:
-        from langsmith import Client
-    except ImportError:
-        print("langsmith is not installed. Run: pip install langsmith", file=sys.stderr)
-        sys.exit(1)
+        client = build_client()
+    except RuntimeError as exc:
+        sys.exit(str(exc))
 
-    client = Client()
+    project = project_name()
     try:
         client.create_run(
             name="karen_whisperer_verify",
@@ -39,11 +28,10 @@ def main() -> None:
             outputs={"status": "ok"},
             project_name=project,
         )
-        print(f"Success: one run was sent to LangSmith project '{project}'.")
-        print("Open https://smith.langchain.com and select that project to see it.")
-    except Exception as e:
-        print(f"LangSmith request failed: {e}", file=sys.stderr)
-        sys.exit(1)
+    except Exception as exc:
+        sys.exit(f"LangSmith request failed: {exc}")
+    print(f"Success: one run was sent to LangSmith project '{project}'.")
+    print("Open https://smith.langchain.com and select that project to see it.")
 
 
 if __name__ == "__main__":

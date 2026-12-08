@@ -1,21 +1,13 @@
-"""Active promotions tool — calls the Retail Assistant API.
+"""Active promotions tool: fetches current deals from the retail backend, optionally for one product SKU."""
 
-Enables the LLM to fetch current deals and promotions, optionally
-filtered by a specific product SKU.
-"""
-
-import logging
-import os
-from typing import Any, Dict, Optional
-
-import httpx
+from typing import Any
 
 from reachy_mini_conversation_app.tools.core_tools import Tool, ToolDependencies
 
-logger = logging.getLogger(__name__)
+from karen_whisperer.retail_api import SERVICE_UNAVAILABLE, clamp, get_json
 
-RETAIL_API_URL = os.getenv("RETAIL_API_URL", "http://localhost:8080")
-_TIMEOUT = float(os.getenv("RETAIL_API_TIMEOUT", "5"))
+
+MIN_PROMOS, MAX_PROMOS = 1, 10  # the backend answers 422 to a limit outside this range
 
 
 class GetActivePromosTool(Tool):
@@ -45,60 +37,22 @@ class GetActivePromosTool(Tool):
     }
 
     async def __call__(
-        self,
-        deps: ToolDependencies,
-        product_sku: Optional[str] = None,
-        limit: int = 3,
-        **kwargs: Any,
-    ) -> Dict[str, Any]:
-        """Fetch active promotions from the Retail Assistant.
+        self, deps: ToolDependencies, product_sku: str | None = None, limit: int = 3, **kwargs: Any
+    ) -> dict[str, Any]:
+        """Return the active promotions, or ``has_promos: False`` with a message and, on failure, an error."""
+        params: dict[str, Any] = {"limit": clamp(limit, MIN_PROMOS, MAX_PROMOS, default=3)}
+        if product_sku:
+            params["product_sku"] = product_sku
+        data = await get_json("/api/promos/active", params)
 
-        Args:
-            deps: Tool dependencies
-            product_sku: Optional SKU to filter by
-            limit: Max promos to return
+        if "error" in data:
+            if data["error"] == SERVICE_UNAVAILABLE:
+                message = "I can't check our deals right now, but I'm happy to help with anything else!"
+            else:
+                message = "Something went wrong checking promotions."
+            return {"has_promos": False, "message": message, "error": data["error"]}
 
-        Returns:
-            Dict with promos list and count.
-        """
-        try:
-            params: Dict[str, Any] = {"limit": limit}
-            if product_sku:
-                params["product_sku"] = product_sku
-
-            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
-                resp = await client.get(
-                    f"{RETAIL_API_URL}/api/promos/active",
-                    params=params,
-                )
-                resp.raise_for_status()
-                data = resp.json()
-
-            promos = data.get("promos", [])
-            if not promos:
-                return {
-                    "has_promos": False,
-                    "message": "No active promotions right now.",
-                    "promos": [],
-                }
-
-            return {
-                "has_promos": True,
-                "promo_count": len(promos),
-                "promos": promos,
-            }
-
-        except httpx.ConnectError:
-            logger.warning("Retail Assistant not reachable at %s", RETAIL_API_URL)
-            return {
-                "has_promos": False,
-                "message": "I can't check our deals right now, but I'm happy to help with anything else!",
-                "error": "service_unavailable",
-            }
-        except Exception as e:
-            logger.error("get_active_promos failed: %s", e, exc_info=True)
-            return {
-                "has_promos": False,
-                "message": "Something went wrong checking promotions.",
-                "error": str(e),
-            }
+        promos = data.get("promos") or []
+        if not promos:
+            return {"has_promos": False, "message": "No active promotions right now.", "promos": []}
+        return {"has_promos": True, "promo_count": len(promos), "promos": promos}

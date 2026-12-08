@@ -1,24 +1,20 @@
-"""The policy stack must behave exactly as it did before the move to this repo.
+"""The policy pipeline must keep producing the pinned results until it is changed on purpose.
 
-evals/baseline_results.json is the output recorded in the old repo. Once the classifiers are
-deliberately improved, regenerate the baseline with evals/run_local.py and update this test.
+evals/baseline_results.json was regenerated deliberately on 2026-12-08, after the classifiers moved to
+word-boundary matching and the scenarios grew from 10 to 52 with a dev/holdout split. Before that it held
+the output recorded in the old repo. When you change the classifiers or the scenarios on purpose, regenerate
+it with ``evals/run_local.py --write-baseline`` and report the old and new numbers.
 """
 
-import sys
 import json
-from pathlib import Path
+
+from karen_whisperer.evaluation.datasets import EVALS_DIR, load_classifier_scenarios
+from karen_whisperer.evaluation.classifier_eval import evaluate_scenarios
 
 
-EVALS_DIR = Path(__file__).resolve().parent.parent / "evals"
-sys.path.insert(0, str(EVALS_DIR))
-
-import run_local  # noqa: E402
-
-
-def test_local_eval_reproduces_the_pre_migration_results() -> None:
+def test_local_eval_reproduces_the_pinned_baseline() -> None:
     baseline = json.loads((EVALS_DIR / "baseline_results.json").read_text(encoding="utf-8"))
 
-    result = run_local.evaluate_scenarios(run_local.load_scenarios(EVALS_DIR / "scenarios.json"))
+    result = evaluate_scenarios(load_classifier_scenarios())
 
-    assert result["metrics"] == baseline["metrics"]
-    assert result["details"] == baseline["details"]
+    assert result == baseline

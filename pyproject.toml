@@ -21,8 +21,8 @@ dependencies = [
 keywords = ["reachy-mini-app"]
 
 [project.optional-dependencies]
-evals = ["langsmith>=0.5"]
-dev = ["pytest", "langsmith>=0.5"]
+evals = ["langsmith>=0.5", "anthropic>=1.0"]
+dev = ["pytest", "ruff", "mypy", "langsmith>=0.5", "anthropic>=1.0"]
 
 [project.scripts]
 karen-whisperer = "karen_whisperer.main:main"
@@ -43,3 +43,38 @@ karen_whisperer = ["**/*"] # Also include all non-.py files
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 119
+exclude = [".venv", ".claude", "dist", "build", "**/__pycache__", "*.egg-info", ".mypy_cache", ".pytest_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "C4", "D"]
+ignore = ["E501", "D100", "D203", "D213", "D301"]  # D301: usage lines in docstrings show Windows paths
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.isort]
+length-sort = true
+lines-after-imports = 2
+no-lines-before = ["standard-library", "local-folder"]
+known-first-party = ["karen_whisperer"]
+split-on-trailing-comma = true
+combine-as-imports = true
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["karen_whisperer", "evals", "scripts"]
+ignore_missing_imports = true
+strict = true
+show_error_codes = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+# The conversation app ships no type information, so its Tool base class is seen as Any.
+module = ["karen_whisperer.tools.*"]
+disallow_subclassing_any = false

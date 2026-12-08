@@ -1,21 +1,13 @@
-"""Product lookup tool — calls the Retail Assistant API.
+"""Product lookup tool: searches the retail backend's catalog by name, SKU, category or description."""
 
-Enables the LLM to search for products by name, SKU, or description.
-The Retail Assistant service must be running at RETAIL_API_URL.
-"""
-
-import logging
-import os
-from typing import Any, Dict
-
-import httpx
+from typing import Any
 
 from reachy_mini_conversation_app.tools.core_tools import Tool, ToolDependencies
 
-logger = logging.getLogger(__name__)
+from karen_whisperer.retail_api import SERVICE_UNAVAILABLE, clamp, get_json
 
-RETAIL_API_URL = os.getenv("RETAIL_API_URL", "http://localhost:8080")
-_TIMEOUT = float(os.getenv("RETAIL_API_TIMEOUT", "5"))
+
+MIN_RESULTS, MAX_RESULTS = 1, 20  # the backend answers 422 to a limit outside this range
 
 
 class LookupProductTool(Tool):
@@ -45,58 +37,26 @@ class LookupProductTool(Tool):
     }
 
     async def __call__(
-        self,
-        deps: ToolDependencies,
-        query: str,
-        max_results: int = 3,
-        **kwargs: Any,
-    ) -> Dict[str, Any]:
-        """Search the Retail Assistant product catalog.
+        self, deps: ToolDependencies, query: str, max_results: int = 3, **kwargs: Any
+    ) -> dict[str, Any]:
+        """Return the matching products, or ``found: False`` with a message and, on failure, an error."""
+        limit = clamp(max_results, MIN_RESULTS, MAX_RESULTS, default=3)
+        data = await get_json("/api/products/search", {"q": query, "limit": limit})
 
-        Args:
-            deps: Tool dependencies (reachy_mini, movement_manager, etc.)
-            query: Search query string
-            max_results: Max results to return
+        if "error" in data:
+            if data["error"] == SERVICE_UNAVAILABLE:
+                message = "I'm having trouble looking that up right now. Let me try to help from memory."
+            else:
+                message = "Something went wrong looking that up. Let me try to help another way."
+            return {"found": False, "message": message, "error": data["error"]}
 
-        Returns:
-            Dict with products list, count, search_time, and cache_hit flag.
-        """
-        try:
-            async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
-                resp = await client.get(
-                    f"{RETAIL_API_URL}/api/products/search",
-                    params={"q": query, "limit": max_results},
-                )
-                resp.raise_for_status()
-                data = resp.json()
-
-            products = data.get("products", [])
-            if not products:
-                return {
-                    "found": False,
-                    "message": f"No products found matching '{query}'.",
-                    "products": [],
-                }
-
-            return {
-                "found": True,
-                "product_count": len(products),
-                "products": products,
-                "search_time_ms": data.get("search_time_ms"),
-                "cache_hit": data.get("cache_hit", False),
-            }
-
-        except httpx.ConnectError:
-            logger.warning("Retail Assistant not reachable at %s", RETAIL_API_URL)
-            return {
-                "found": False,
-                "message": "I'm having trouble looking that up right now. Let me try to help from memory.",
-                "error": "service_unavailable",
-            }
-        except Exception as e:
-            logger.error("lookup_product failed: %s", e, exc_info=True)
-            return {
-                "found": False,
-                "message": "Something went wrong looking that up. Let me try to help another way.",
-                "error": str(e),
-            }
+        products = data.get("products") or []
+        if not products:
+            return {"found": False, "message": f"No products found matching '{query}'.", "products": []}
+        return {
+            "found": True,
+            "product_count": len(products),
+            "products": products,
+            "search_time_ms": data.get("search_time_ms"),
+            "cache_hit": data.get("cache_hit", False),
+        }

@@ -1,0 +1,7 @@
+{
+  "classifier": {"intent_accuracy": 0.90, "escalation_precision": 0.90},
+  "agentic": {"scenario_pass_rate": 0.85, "median_latency_ms": 2000},
+  "groundedness": {"scenario_pass_rate": 0.85, "banned_phrase_pass_rate": 1.0, "median_latency_ms": 2000},
+  "tool_selection": {"scenario_pass_rate": null},
+  "retrieval": {"hit_at_3": null}
+}

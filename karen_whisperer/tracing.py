@@ -20,22 +20,20 @@ from datetime import datetime, timezone
 from dataclasses import field, dataclass
 from collections.abc import Callable
 
-from karen_whisperer.policy.policy_engine import decide_policy
-from karen_whisperer.policy.tone_classifier import classify_tone
-from karen_whisperer.policy.intent_classifier import classify_intent
+from karen_whisperer.policy.pipeline import evaluate_transcript
+from karen_whisperer.langsmith_client import build_client, project_name
+from karen_whisperer.policy.banned_phrases import find_banned_phrases
 from karen_whisperer.policy.interaction_logger import (
     InteractionRecord,
     log_interaction,
     attach_auto_scores,
 )
-from karen_whisperer.policy.response_generator import BANNED_PHRASES
 
 
 logger = logging.getLogger(__name__)
 
 IDLE_FLUSH_SECONDS = 8.0  # a turn with no new event for this long is considered finished
 MAX_LOGGED_CHARS = 4000  # tool results can hold camera frames; keep traces readable
-DEFAULT_LANGSMITH_PROJECT = "karen_whisperer"
 
 
 @dataclass
@@ -168,15 +166,8 @@ def build_record(turn: Turn, context: dict[str, Any]) -> InteractionRecord:
         model_version=context.get("model_version"),
     )
     if turn.user_text:
-        intent = classify_intent(turn.user_text)
-        tone = classify_tone(turn.user_text)
-        decision = decide_policy(
-            intent=intent.intent,
-            tone=tone.tone,
-            intent_confidence=intent.confidence,
-            tone_confidence=tone.confidence,
-            compliance_sensitive=intent.intent == "compliance_sensitive",
-        )
+        outcome = evaluate_transcript(turn.user_text)
+        intent, tone, decision = outcome.intent, outcome.tone, outcome.decision
         record.intent = intent.intent
         record.tone = tone.tone
         record.policy = decision.policy
@@ -190,9 +181,8 @@ def build_record(turn: Turn, context: dict[str, Any]) -> InteractionRecord:
         if turn.first_reply_at is not None:
             record.latency_ms = int((turn.first_reply_at - turn.started_at) * 1000)
 
-    lowered = turn.response_text.lower()
     record.meta.update(
-        banned_phrases_present=[phrase for phrase in BANNED_PHRASES if phrase in lowered],
+        banned_phrases_present=find_banned_phrases(turn.response_text),
         tool_calls=[
             {
                 "name": call.name,
@@ -218,16 +208,11 @@ class LangSmithTurnExporter:
     def __init__(self, client: Any = None, project: str | None = None) -> None:
         """Create the exporter. ``client`` is a ``langsmith.Client``; one is created on first use if omitted."""
         self._client = client
-        self._project = project or os.getenv("LANGSMITH_PROJECT", DEFAULT_LANGSMITH_PROJECT)
+        self._project = project or project_name()
 
     def _resolve_client(self) -> Any:
         if self._client is None:
-            from langsmith import Client  # optional dependency, only needed when live logging is on
-
-            api_key = (os.getenv("LANGSMITH_API_KEY") or os.getenv("LANGCHAIN_API_KEY") or "").strip()
-            if not api_key:
-                raise RuntimeError("LANGSMITH_LIVE_LOGGING is on but LANGSMITH_API_KEY is not set")
-            self._client = Client(api_key=api_key)
+            self._client = build_client()  # raises with the fix when the key or the package is missing
         return self._client
 
     def export(self, turn: Turn, record: InteractionRecord) -> None:
@@ -242,7 +227,7 @@ class LangSmithTurnExporter:
             inputs={"transcript": turn.user_text},
             start_time=datetime.fromtimestamp(turn.started_at, timezone.utc),
             extra={"metadata": {**metadata, "latency_ms": record.latency_ms, "model_version": record.model_version}},
-            session_name=self._project,
+            project_name=self._project,
             ls_client=client,
         )
         for call in turn.tool_calls:

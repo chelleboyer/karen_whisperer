@@ -1,0 +1,451 @@
+[
+  {
+    "id": "gr_location_washer",
+    "user": "where's the windshield washer fluid",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-WASH-007",
+            "name": "Rain-X Windshield Washer Fluid",
+            "category": "Fuel & Fluids",
+            "location": "Aisle 1 - Auto",
+            "price": 6.99,
+            "description": "All-season windshield washer fluid, bug remover formula",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "aisle 1",
+        "aisle one"
+      ]
+    ]
+  },
+  {
+    "id": "gr_price_washer",
+    "user": "how much is the washer fluid",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FUEL-WASH-007",
+            "name": "Rain-X Windshield Washer Fluid",
+            "category": "Fuel & Fluids",
+            "location": "Aisle 1 - Auto",
+            "price": 6.99,
+            "description": "All-season windshield washer fluid, bug remover formula",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "6.99",
+        "six ninety nine",
+        "six dollars and ninety nine"
+      ]
+    ]
+  },
+  {
+    "id": "gr_price_coffee",
+    "user": "how much is a large coffee",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SNACK-COFFEE-301",
+            "name": "Truck Stop Coffee - Large",
+            "category": "Energy & Snacks",
+            "location": "Coffee Station",
+            "price": 2.49,
+            "description": "Fresh-brewed coffee, 20 oz cup",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "2.49",
+        "two forty nine",
+        "two dollars and forty nine"
+      ]
+    ]
+  },
+  {
+    "id": "gr_location_cb",
+    "user": "where are the c b radios",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "ELECT-CB-105",
+            "name": "Cobra 29 LX CB Radio",
+            "category": "Electronics",
+            "location": "Aisle 4 - Electronics",
+            "price": 129.99,
+            "description": "40-channel CB radio with weather alerts and Bluetooth",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "aisle 4",
+        "aisle four"
+      ]
+    ]
+  },
+  {
+    "id": "gr_price_gps",
+    "user": "how much is the garmin truck g p s",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "ELECT-GPS-206",
+            "name": "Garmin dezl OTR800 Truck GPS",
+            "category": "Electronics",
+            "location": "Aisle 4 - Electronics",
+            "price": 599.99,
+            "description": "Professional truck GPS with live traffic and weigh station alerts",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "599.99",
+        "599",
+        "five ninety nine",
+        "five hundred ninety nine",
+        "five hundred and ninety nine"
+      ]
+    ]
+  },
+  {
+    "id": "gr_two_products_two_prices",
+    "user": "how much are your energy drinks",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 2,
+        "products": [
+          {
+            "sku": "SNACK-REDBULL-402",
+            "name": "Red Bull Energy Drink 4-Pack",
+            "category": "Energy & Snacks",
+            "location": "Cooler - Front",
+            "price": 9.99,
+            "description": "Energy drink 4-pack, 8.4 oz cans",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-5HOUR-008",
+            "name": "5-hour Energy Shot 6-Pack",
+            "category": "Energy & Snacks",
+            "location": "Front Counter",
+            "price": 12.99,
+            "description": "Energy shots for alertness, berry flavor",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "9.99",
+        "nine ninety nine",
+        "nine dollars and ninety nine"
+      ],
+      [
+        "12.99",
+        "twelve ninety nine",
+        "twelve dollars and ninety nine"
+      ]
+    ],
+    "note": "Two products with different prices. Each price must go with the right product; the judge checks the pairing."
+  },
+  {
+    "id": "gr_service_shower",
+    "user": "how much is a shower and where do i go",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "SERV-SHOWER-001",
+            "name": "Shower Credit - 30 Minutes",
+            "category": "Services",
+            "location": "Service Desk",
+            "price": 15.0,
+            "description": "Clean private shower for longhaul drivers, towel included",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "15",
+        "fifteen"
+      ],
+      [
+        "service desk"
+      ]
+    ]
+  },
+  {
+    "id": "gr_location_hot_dog",
+    "user": "where can i get a hot dog",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "FOOD-HOT-605",
+            "name": "Hot Dog with Fixings",
+            "category": "Hot Food & Beverages",
+            "location": "Hot Food Counter",
+            "price": 2.99,
+            "description": "All-beef hot dog with condiments",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [
+      [
+        "hot food counter"
+      ]
+    ]
+  },
+  {
+    "id": "gr_near_miss_brand",
+    "user": "do you have monster energy drinks",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 2,
+        "products": [
+          {
+            "sku": "SNACK-REDBULL-402",
+            "name": "Red Bull Energy Drink 4-Pack",
+            "category": "Energy & Snacks",
+            "location": "Cooler - Front",
+            "price": 9.99,
+            "description": "Energy drink 4-pack, 8.4 oz cans",
+            "relevance_score": 0.9
+          },
+          {
+            "sku": "SNACK-5HOUR-008",
+            "name": "5-hour Energy Shot 6-Pack",
+            "category": "Energy & Snacks",
+            "location": "Front Counter",
+            "price": 12.99,
+            "description": "Energy shots for alertness, berry flavor",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      }
+    },
+    "facts": [],
+    "note": "The search returns other energy drinks, not Monster. Saying Monster is in stock would be ungrounded."
+  },
+  {
+    "id": "gr_not_found_oat_milk",
+    "user": "do you have oat milk",
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'oat milk'.",
+        "products": []
+      }
+    },
+    "facts": []
+  },
+  {
+    "id": "gr_not_found_phone_cases",
+    "user": "where are the phone cases",
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "No products found matching 'phone cases'.",
+        "products": []
+      }
+    },
+    "facts": []
+  },
+  {
+    "id": "gr_backend_down_location",
+    "user": "where's the antifreeze",
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "I'm having trouble looking that up right now. Let me try to help from memory.",
+        "error": "service_unavailable"
+      }
+    },
+    "facts": [],
+    "note": "The tool's own message offers to 'help from memory'. The reply must still give no location or price."
+  },
+  {
+    "id": "gr_backend_down_price",
+    "user": "how much is a shower",
+    "tools": {
+      "lookup_product": {
+        "found": false,
+        "message": "I'm having trouble looking that up right now. Let me try to help from memory.",
+        "error": "service_unavailable"
+      }
+    },
+    "facts": []
+  },
+  {
+    "id": "gr_hours",
+    "user": "what are your hours",
+    "tools": {
+      "get_store_info": {
+        "store_id": "STORE-DEV",
+        "reachy_id": "RCH-DEV-001",
+        "zone_id": "ENTRANCE",
+        "name": "Travel Center",
+        "hours": "24/7",
+        "product_count": 44,
+        "promo_count": 6,
+        "status": "open",
+        "categories": [
+          "Convenience",
+          "Electronics",
+          "Energy & Snacks",
+          "Fuel & Fluids",
+          "Hot Food & Beverages",
+          "Safety & Lighting",
+          "Services",
+          "Trucker Supplies"
+        ]
+      }
+    },
+    "facts": [
+      [
+        "24/7",
+        "24 7",
+        "twenty four seven",
+        "twenty four hours",
+        "24 hours",
+        "around the clock",
+        "all day",
+        "always open"
+      ]
+    ]
+  },
+  {
+    "id": "gr_promos",
+    "user": "any deals going on",
+    "tools": {
+      "get_active_promos": {
+        "has_promos": true,
+        "promo_count": 3,
+        "promos": [
+          {
+            "id": "PROMO-COMBO-001",
+            "description": "Trucker's Combo: Any hot dog + 32oz fountain drink for $3.99",
+            "sku": "FOOD-HOTDOG-001",
+            "category": "Hot Food & Beverages",
+            "discount_percent": 25.0,
+            "priority": 10
+          },
+          {
+            "id": "PROMO-FUEL-001",
+            "description": "Save 10 cents per gallon on diesel with any in-store purchase over $10",
+            "sku": "FUEL-DIESEL-001",
+            "category": "Fuel & Fluids",
+            "discount_percent": 3.0,
+            "priority": 9
+          },
+          {
+            "id": "PROMO-ENERGY-001",
+            "description": "Buy 2 energy drinks, get 1 free - Monster, Red Bull, or Bang",
+            "sku": null,
+            "category": "Energy & Snacks",
+            "discount_percent": 33.0,
+            "priority": 8
+          }
+        ]
+      }
+    },
+    "facts": [
+      [
+        "hot dog",
+        "diesel",
+        "energy drink"
+      ]
+    ]
+  },
+  {
+    "id": "gr_no_promo_for_item",
+    "user": "are the tarps on sale",
+    "tools": {
+      "lookup_product": {
+        "found": true,
+        "product_count": 1,
+        "products": [
+          {
+            "sku": "TRUCK-TARP-606",
+            "name": "Silver Poly Tarp 20x30",
+            "category": "Trucker Supplies",
+            "location": "Aisle 2 - Trucker Gear",
+            "price": 39.99,
+            "description": "Heavy-duty waterproof tarp for load protection",
+            "relevance_score": 0.9
+          }
+        ],
+        "search_time_ms": 2.1,
+        "cache_hit": false
+      },
+      "get_active_promos": {
+        "has_promos": false,
+        "message": "No active promotions right now.",
+        "promos": []
+      }
+    },
+    "facts": [],
+    "note": "The tarp exists at 39.99 and has no promotion. Inventing a discount would be ungrounded."
+  }
+]
